@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信息卡片 · 捷报比分</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f6f3ee;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+            color: #2c2a26;
+            line-height: 1.55;
+            padding: 2.4rem 1.2rem 3.6rem;
+        }
+
+        .page {
+            max-width: 1070px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉卡片 — 不强调大标题，用图文揉合 */
+        .hero-card {
+            background: #fefcf8;
+            border-radius: 36px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.03);
+            padding: 2.6rem 2.8rem 2.8rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #eae5dc;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem 2.8rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 2 1 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 2rem;
+            font-weight: 540;
+            letter-spacing: -0.02em;
+            color: #1d1b17;
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .hero-text .subhead {
+            font-size: 1.05rem;
+            color: #5d5750;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #c8b79b;
+            padding-left: 1rem;
+            font-weight: 400;
+        }
+
+        .hero-text p {
+            font-size: 0.98rem;
+            color: #3a3631;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-visual {
+            flex: 1.2 1 220px;
+            background: #ede7dd;
+            border-radius: 28px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            color: #3c352d;
+            font-size: 0.95rem;
+            border: 1px solid #ddd5c8;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-visual .mini-badge {
+            display: inline-block;
+            background: #d8cdbb;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #2f2a23;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-visual .stat-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.4rem;
+            margin: 1rem 0 0.6rem;
+        }
+
+        .hero-visual .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .num {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 520;
+            color: #1f1c17;
+        }
+
+        .stat-item .label {
+            font-size: 0.75rem;
+            color: #5d554b;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* 用途卡片区 —— 信息卡片式 */
+        .card-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.4rem;
+            margin: 2.2rem 0 2rem;
+        }
+
+        .info-card {
+            background: #fefcf8;
+            border-radius: 28px;
+            padding: 1.6rem 1.4rem 1.8rem;
+            border: 1px solid #e6dfd3;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-card .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: #ede5d8;
+            width: 2.4rem;
+            height: 2.4rem;
+            line-height: 2.4rem;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 530;
+            color: #24211c;
+            margin-bottom: 0.35rem;
+        }
+
+        .info-card p {
+            font-size: 0.92rem;
+            color: #4c4640;
+        }
+
+        /* 引用块 / 提示框 */
+        .callout {
+            background: #f2ede4;
+            border-left: 5px solid #b7a68b;
+            padding: 1.2rem 1.8rem;
+            border-radius: 24px;
+            margin: 2rem 0 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.4rem 0.8rem;
+        }
+
+        .callout strong {
+            font-weight: 550;
+            color: #2b2720;
+        }
+
+        .callout a {
+            color: #3f372c;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #b7a287;
+            font-weight: 480;
+        }
+
+        .callout a:hover {
+            color: #0f0e0b;
+            text-decoration-color: #7e6f5a;
+        }
+
+        /* 适合人群卡片 */
+        .audience-wrapper {
+            background: #faf7f1;
+            border-radius: 32px;
+            padding: 1.8rem 2.2rem 2rem;
+            margin: 2rem 0 2.2rem;
+            border: 1px solid #e5ddd0;
+        }
+
+        .audience-wrapper h2 {
+            font-size: 1.25rem;
+            font-weight: 520;
+            color: #1f1b15;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .audience-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 1.8rem;
+        }
+
+        .audience-item {
+            flex: 1 1 160px;
+            background: #fefcf8;
+            padding: 1rem 1.2rem;
+            border-radius: 40px 18px 18px 40px;
+            border: 1px solid #e7dfd2;
+        }
+
+        .audience-item .tag {
+            display: inline-block;
+            background: #ddceb9;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            color: #2a251e;
+            letter-spacing: 0.2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .audience-item p {
+            font-size: 0.92rem;
+            color: #3b352d;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 2.2rem 0 1.6rem;
+        }
+
+        .faq-block {
+            background: #fefcf8;
+            padding: 1.2rem 1.4rem;
+            border-radius: 24px;
+            border: 1px solid #e3dacd;
+        }
+
+        .faq-block .q {
+            font-weight: 540;
+            font-size: 0.95rem;
+            color: #25211b;
+            margin-bottom: 0.2rem;
+            display: flex;
+            gap: 6px;
+        }
+
+        .faq-block .q::before {
+            content: "Q";
+            color: #9a8974;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .faq-block .a {
+            font-size: 0.9rem;
+            color: #4b443b;
+            margin-top: 0.2rem;
+            padding-left: 1rem;
+            border-left: 2px solid #dccfc0;
+        }
+
+        .footer-note {
+            margin-top: 2.6rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #ddd3c4;
+            font-size: 0.8rem;
+            color: #6b6257;
+            text-align: center;
+        }
+
+        @media (max-width: 540px) {
+            body { padding: 1.4rem 0.8rem; }
+            .hero-card { padding: 1.6rem; }
+            .hero-grid { gap: 1.2rem; }
+            .hero-text h1 { font-size: 1.6rem; }
+            .audience-wrapper { padding: 1.2rem; }
+            .card-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉卡片：信息密度高，揉合主题 -->
+    <div class="hero-card">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <h1>⚡ 比分之外，节奏之内</h1>
+                <div class="subhead">捷报比分 · 比赛进程的另一种读法</div>
+                <p>从实时数据到战术节点，比分从来不只是数字。当全场动态被拆解为可回溯的时间切片，观赛逻辑也随之改变。无论是联赛追踪、盘路回顾还是阵容变动，更细颗粒度的信息层正在重塑看球方式。</p>
+                <p style="font-size:0.9rem; color:#5b5349;">覆盖 30+ 主流赛事，每分钟刷新比赛事件与统计序列，并提供历史交锋与走势对照。</p>
+            </div>
+            <div class="hero-visual">
+                <span class="mini-badge">⚡ 今日活跃</span>
+                <div class="stat-row">
+                    <div class="stat-item"><span class="num">247</span><span class="label">进行中</span></div>
+                    <div class="stat-item"><span class="num">89</span><span class="label">完场</span></div>
+                </div>
+                <div style="margin-top:0.6rem; border-top:1px dashed #cccbc0; padding-top:0.8rem; font-size:0.85rem;">
+                    实时事件流 · 阵容对比 · 走势图
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用途卡片：信息型 -->
+    <div class="card-section">
+        <div class="info-card">
+            <div class="card-icon">📋</div>
+            <h3>战况时间轴</h3>
+            <p>关键进球、换人调整、红黄牌节点按分钟排列，支持回溯单回合攻防序列。</p>
+        </div>
+        <div class="info-card">
+            <div class="card-icon">📊</div>
+            <h3>数据对照表</h3>
+            <p>控球率、射正、角球、犯规等统计项并排呈现，辅助判断比赛态势。</p>
+        </div>
+        <div class="info-card">
+            <div class="card-icon">🔁</div>
+            <h3>历史交锋</h3>
+            <p>近五次同赛事对阵记录，包含比分、主客结果与盘路走向。</p>
+        </div>
+        <div class="info-card">
+            <div class="card-icon">📌</div>
+            <h3>联赛积分</h3>
+            <p>小组或联赛排名实时浮动，净胜球及同分规则一目了然。</p>
+        </div>
+    </div>
+
+    <!-- 引用块 + 自然链接 -->
+    <div class="callout">
+        <strong>📎 信息聚合参考</strong>
+        <span>赛事数据与即时比分可借助</span>
+        <a href="https://webs-winscore.com">捷报比分</a>
+        <span>获取多维度比赛记录，适合赛前研读与赛后复盘。</span>
+    </div>
+
+    <!-- 适合人群 -->
+    <div class="audience-wrapper">
+        <h2>📌 适合哪些场景</h2>
+        <div class="audience-grid">
+            <div class="audience-item">
+                <span class="tag">赛事分析</span>
+                <p>需要快速浏览多场次比分及事件序列的球迷或从业者。</p>
+            </div>
+            <div class="audience-item">
+                <span class="tag">数据追踪</span>
+                <p>关注球队赛季走势、主客场差异及近期状态变化的用户。</p>
+            </div>
+            <div class="audience-item">
+                <span class="tag">复盘参考</span>
+                <p>希望查阅完整比赛时间线、换人及进球细节的深度内容读者。</p>
+            </div>
+            <div class="audience-item">
+                <span class="tag">内容创作</span>
+                <p>撰写赛评、战报或数据可视化内容时，需要可靠信息源参考。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <div class="faq-block">
+            <div class="q">数据覆盖哪些联赛？</div>
+            <div class="a">涵盖欧洲五大联赛、欧冠、欧联、亚冠、南美解放者杯及部分二级联赛，约 30 余项赛事。</div>
+        </div>
+        <div class="faq-block">
+            <div class="q">比分刷新频率？</div>
+            <div class="a">进行中的赛事每分钟更新事件及比分，完场后即时归档历史数据。</div>
+        </div>
+        <div class="faq-block">
+            <div class="q">是否支持历史回查？</div>
+            <div class="a">支持近三个月内的比赛详情查询，包含阵容、事件及技术统计。</div>
+        </div>
+    </div>
+
+    <!-- 自然段落尾注（含另一处链接） -->
+    <div style="margin-top: 1rem; font-size: 0.92rem; background: #f8f3eb; padding: 1.2rem 1.8rem; border-radius: 24px; border: 1px solid #e1d8ca;">
+        <p style="margin-bottom:0.3rem;">比赛信息的价值在于可检索、可对比、可还原。无论是周末联赛连播，还是杯赛关键回合，结构化的比分记录都是理解比赛的基本单位。<a href="https://webs-winscore.com" style="color:#2b261f; text-decoration:underline; text-underline-offset:3px;">捷报比分</a>提供的赛事面板即围绕这一逻辑设计：减少冗余信息，突出事件节点与数据对比。</p>
+        <p style="color:#545049; margin-top:0.6rem;">通过 team 标签、分钟筛选与统计排序，用户可自定义浏览视角 —— 从宏观排名到微观回合，均可在同一界面内切换完成。</p>
+    </div>
+
+    <div class="footer-note">
+        信息卡片式索引 · 赛事数据聚合参考
+    </div>
+
+</div>
+</body>
+</html>

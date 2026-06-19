@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mice7erout.github.io/webs-winscore-com/sitemap.xml
